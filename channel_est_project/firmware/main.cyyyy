@@ -1,0 +1,111 @@
+// firmware/main.c
+// RISC-V bare-metal firmware for DL channel estimation via RoCC
+
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdint.h>
+#include "rocc.h"
+#include <stdint.h>
+typedef signed char int8_t;
+typedef unsigned char uint8_t;
+typedef int int32_t;
+typedef unsigned int uint32_t;
+
+static void* memcpy(void* dst, const void* src, int n) {
+    char* d = (char*)dst;
+    const char* s = (const char*)src;
+    while(n--) *d++ = *s++;
+    return dst;
+}
+#include "../include/weights.h"
+
+// ─── SRAM scratchpad buffers ──────────────────────────────────────────
+// These live in RAM. We copy weights from .rodata (flash) into here
+// at boot time. Size must match the layer dimensions from weights.h.
+
+static int8_t sram_fc1_w[32 * 64];   // fc1 weight: 32 inputs x 64 neurons
+static int8_t sram_fc1_b[64];         // fc1 bias
+static int8_t sram_fc2_w[64 * 64];   // fc2 weight
+static int8_t sram_fc2_b[64];         // fc2 bias
+static int8_t sram_fc3_w[64 * 128];  // fc3 weight
+static int8_t sram_fc3_b[128];        // fc3 bias
+
+// ─── Input and output buffers ────────────────────────────────────────
+static int8_t  pilot_input[32];       // quantised pilot observations
+static int32_t channel_estimate[128]; // channel estimate output
+
+
+// ─── boot_load_weights ───────────────────────────────────────────────
+// Copies all weight arrays from .rodata (flash) into SRAM.
+// Called once at startup before any inference.
+void boot_load_weights(void) {
+    memcpy(sram_fc1_w, fc1_weight, fc1_weight_len);
+    memcpy(sram_fc1_b, fc1_bias,   fc1_bias_len);
+    memcpy(sram_fc2_w, fc2_weight, fc2_weight_len);
+    memcpy(sram_fc2_b, fc2_bias,   fc2_bias_len);
+    memcpy(sram_fc3_w, fc3_weight, fc3_weight_len);
+    memcpy(sram_fc3_b, fc3_bias,   fc3_bias_len);
+}
+
+
+// ─── run_channel_estimation ──────────────────────────────────────────
+// Sends pilot input and weight addresses to the RoCC tile.
+// The RoCC tile performs the three FC layers and returns the
+// channel estimate as a pointer stored in SRAM.
+void run_channel_estimation(void) {
+    register long a0 asm("a0");
+    register long a1 asm("a1");
+    register long result asm("a2");
+
+    // Step 1: Tell RoCC where FC1 weights live in SRAM
+    a0 = (long)sram_fc1_w;    // weight address
+    a1 = (long)fc1_weight_len; // number of weights
+    ROCC_LOAD_WEIGHTS(result, a0, a1);
+
+    // Step 2: Run FC1 inference with pilot input
+    a0 = (long)pilot_input;
+    a1 = 32;  // input length
+    ROCC_RUN_INFERENCE(result, a0, a1);
+
+    // Step 3: Repeat for FC2 and FC3 (same pattern)
+    a0 = (long)sram_fc2_w;
+    a1 = (long)fc2_weight_len;
+    ROCC_LOAD_WEIGHTS(result, a0, a1);
+
+    a0 = (long)pilot_input;  // RoCC stores FC1 output internally
+    a1 = 64;
+    ROCC_RUN_INFERENCE(result, a0, a1);
+
+    // Result register holds pointer to channel estimate in SRAM
+    long* est_ptr = (long*)result;
+    for (int i = 0; i < 128; i++) {
+        channel_estimate[i] = (int32_t)est_ptr[i];
+    }
+}
+
+
+int main(void) {
+//    printf("Channel Estimation Accelerator Boot\n");
+
+    // 1. Load all DNN weights from flash into SRAM
+    boot_load_weights();
+  //  printf("Weights loaded into SRAM.\n");
+
+    // 2. Populate pilot_input with dummy data
+    //    (in real use: read from RF front-end ADC)
+    for (int i = 0; i < 32; i++) {
+        pilot_input[i] = (int8_t)(i - 16);
+    }
+
+    // 3. Run channel estimation
+    run_channel_estimation();
+    //printf("Channel estimate[0] = %d\n", channel_estimate[0]);
+    //printf("Channel estimate[1] = %d\n", channel_estimate[1]);
+
+}
+extern char _stack_top;
+void _start() {
+    __asm__ volatile("la sp, _stack_top");
+    main();
+    __asm__ volatile("unimp");
+}
