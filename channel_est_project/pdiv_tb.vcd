@@ -1,0 +1,155 @@
+$date
+	Sun Aug 16 14:41:52 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module pdiv_tb $end
+$var wire 1 ! valid $end
+$var wire 16 " result [15:0] $end
+$var reg 16 # a [15:0] $end
+$var reg 16 $ b [15:0] $end
+$var reg 1 % clk $end
+$var reg 1 & rst $end
+$scope module uut $end
+$var wire 16 ' a [15:0] $end
+$var wire 16 ( b [15:0] $end
+$var wire 1 % clk $end
+$var wire 1 & rst $end
+$var wire 1 ) sign_r $end
+$var wire 1 * sign_b $end
+$var wire 1 + sign_a $end
+$var wire 15 , mag_r [14:0] $end
+$var wire 15 - mag_b [14:0] $end
+$var wire 30 . mag_a_ext [29:0] $end
+$var wire 15 / mag_a [14:0] $end
+$var parameter 32 0 ES $end
+$var parameter 32 1 N $end
+$var parameter 16 2 NANN $end
+$var parameter 16 3 ZERO $end
+$var reg 15 4 neg_mag_r [14:0] $end
+$var reg 16 5 result [15:0] $end
+$var reg 1 ! valid $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 3
+b1000000000000000 2
+b10000 1
+b10 0
+$end
+#0
+$dumpvars
+b0 5
+bx 4
+bx /
+bx000000000000000 .
+bx -
+bx ,
+x+
+x*
+x)
+bx (
+bx '
+1&
+0%
+bx $
+bx #
+b0 "
+0!
+$end
+#5000
+1%
+#10000
+b0 ,
+b100000000000000 -
+0)
+b0 .
+b0 /
+0*
+0+
+0%
+b100000000000000 $
+b100000000000000 (
+b0 #
+b0 '
+0&
+#15000
+1!
+b0 4
+1%
+#20000
+b111111111111111 ,
+b0 -
+b100000000000000000000000000000 .
+b100000000000000 /
+0%
+b0 $
+b0 (
+b100000000000000 #
+b100000000000000 '
+#25000
+b1000000000000000 "
+b1000000000000000 5
+b1 4
+1%
+#30000
+b0 ,
+b0 .
+b0 /
+b100000000000000 -
+1)
+1+
+0%
+b100000000000000 $
+b100000000000000 (
+b1000000000000000 #
+b1000000000000000 '
+#35000
+b0 4
+1%
+#40000
+b1 ,
+b100000000000000000000000000000 .
+b100000000000000 /
+0)
+0+
+0%
+b100000000000000 #
+b100000000000000 '
+#45000
+b1 "
+b1 5
+b111111111111111 4
+1%
+#50000
+1)
+1+
+0%
+b1100000000000000 #
+b1100000000000000 '
+#55000
+b1111111111111111 "
+b1111111111111111 5
+1%
+#60000
+0)
+1*
+0%
+b1100000000000000 $
+b1100000000000000 (
+#65000
+b1 "
+b1 5
+1%
+#70000
+0%
+#75000
+1%
+#80000
+0%

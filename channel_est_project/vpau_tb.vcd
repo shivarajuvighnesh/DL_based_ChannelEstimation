@@ -1,0 +1,893 @@
+$date
+	Sun Aug 16 14:44:12 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module vpau_tb $end
+$var wire 64 ! vresult [63:0] $end
+$var wire 16 " vredsum [15:0] $end
+$var wire 1 # valid $end
+$var reg 1 $ clk $end
+$var reg 3 % op [2:0] $end
+$var reg 1 & rst $end
+$var reg 64 ' va [63:0] $end
+$var reg 64 ( vb [63:0] $end
+$scope module uut $end
+$var wire 1 $ clk $end
+$var wire 3 ) op [2:0] $end
+$var wire 1 & rst $end
+$var wire 64 * va [63:0] $end
+$var wire 64 + vb [63:0] $end
+$var parameter 32 , ES $end
+$var parameter 32 - LANES $end
+$var parameter 32 . N $end
+$var parameter 3 / VADD $end
+$var parameter 3 0 VDIV $end
+$var parameter 3 1 VMUL $end
+$var parameter 3 2 VREDSUM $end
+$var parameter 3 3 VSUB $end
+$var reg 1 # valid $end
+$var reg 16 4 vredsum [15:0] $end
+$var reg 64 5 vresult [63:0] $end
+$var integer 32 6 j [31:0] $end
+$scope begin lane[0] $end
+$var parameter 2 7 i $end
+$scope module u_palu $end
+$var wire 16 8 a [15:0] $end
+$var wire 16 9 b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 2 : op [1:0] $end
+$var wire 1 & rst $end
+$var parameter 2 ; ADD $end
+$var parameter 2 < CMP $end
+$var parameter 32 = ES $end
+$var parameter 32 > N $end
+$var parameter 16 ? NANN $end
+$var parameter 2 @ SUB $end
+$var parameter 16 A ZERO $end
+$var reg 14 B abs_a [13:0] $end
+$var reg 14 C abs_b_op [13:0] $end
+$var reg 16 D result [15:0] $end
+$var reg 1 E sign_a $end
+$var reg 1 F sign_b $end
+$var reg 1 G sign_r $end
+$var reg 1 H valid $end
+$upscope $end
+$scope module u_pdiv $end
+$var wire 16 I a [15:0] $end
+$var wire 16 J b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 K sign_r $end
+$var wire 1 L sign_b $end
+$var wire 1 M sign_a $end
+$var wire 15 N mag_r [14:0] $end
+$var wire 15 O mag_b [14:0] $end
+$var wire 30 P mag_a_ext [29:0] $end
+$var wire 15 Q mag_a [14:0] $end
+$var parameter 32 R ES $end
+$var parameter 32 S N $end
+$var parameter 16 T NANN $end
+$var parameter 16 U ZERO $end
+$var reg 15 V neg_mag_r [14:0] $end
+$var reg 16 W result [15:0] $end
+$var reg 1 X valid $end
+$upscope $end
+$scope module u_pmul $end
+$var wire 16 Y a [15:0] $end
+$var wire 16 Z b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 [ sign_r $end
+$var wire 1 \ sign_b $end
+$var wire 1 ] sign_a $end
+$var wire 15 ^ mag_r [14:0] $end
+$var wire 30 _ mag_product [29:0] $end
+$var wire 15 ` mag_b [14:0] $end
+$var wire 15 a mag_a [14:0] $end
+$var parameter 32 b ES $end
+$var parameter 32 c N $end
+$var parameter 16 d NANN $end
+$var parameter 16 e ZERO $end
+$var reg 15 f neg_mag_r [14:0] $end
+$var reg 16 g result [15:0] $end
+$var reg 1 h valid $end
+$upscope $end
+$upscope $end
+$scope begin lane[1] $end
+$var parameter 2 i i $end
+$scope module u_palu $end
+$var wire 16 j a [15:0] $end
+$var wire 16 k b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 2 l op [1:0] $end
+$var wire 1 & rst $end
+$var parameter 2 m ADD $end
+$var parameter 2 n CMP $end
+$var parameter 32 o ES $end
+$var parameter 32 p N $end
+$var parameter 16 q NANN $end
+$var parameter 2 r SUB $end
+$var parameter 16 s ZERO $end
+$var reg 14 t abs_a [13:0] $end
+$var reg 14 u abs_b_op [13:0] $end
+$var reg 16 v result [15:0] $end
+$var reg 1 w sign_a $end
+$var reg 1 x sign_b $end
+$var reg 1 y sign_r $end
+$var reg 1 z valid $end
+$upscope $end
+$scope module u_pdiv $end
+$var wire 16 { a [15:0] $end
+$var wire 16 | b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 } sign_r $end
+$var wire 1 ~ sign_b $end
+$var wire 1 !" sign_a $end
+$var wire 15 "" mag_r [14:0] $end
+$var wire 15 #" mag_b [14:0] $end
+$var wire 30 $" mag_a_ext [29:0] $end
+$var wire 15 %" mag_a [14:0] $end
+$var parameter 32 &" ES $end
+$var parameter 32 '" N $end
+$var parameter 16 (" NANN $end
+$var parameter 16 )" ZERO $end
+$var reg 15 *" neg_mag_r [14:0] $end
+$var reg 16 +" result [15:0] $end
+$var reg 1 ," valid $end
+$upscope $end
+$scope module u_pmul $end
+$var wire 16 -" a [15:0] $end
+$var wire 16 ." b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 /" sign_r $end
+$var wire 1 0" sign_b $end
+$var wire 1 1" sign_a $end
+$var wire 15 2" mag_r [14:0] $end
+$var wire 30 3" mag_product [29:0] $end
+$var wire 15 4" mag_b [14:0] $end
+$var wire 15 5" mag_a [14:0] $end
+$var parameter 32 6" ES $end
+$var parameter 32 7" N $end
+$var parameter 16 8" NANN $end
+$var parameter 16 9" ZERO $end
+$var reg 15 :" neg_mag_r [14:0] $end
+$var reg 16 ;" result [15:0] $end
+$var reg 1 <" valid $end
+$upscope $end
+$upscope $end
+$scope begin lane[2] $end
+$var parameter 3 =" i $end
+$scope module u_palu $end
+$var wire 16 >" a [15:0] $end
+$var wire 16 ?" b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 2 @" op [1:0] $end
+$var wire 1 & rst $end
+$var parameter 2 A" ADD $end
+$var parameter 2 B" CMP $end
+$var parameter 32 C" ES $end
+$var parameter 32 D" N $end
+$var parameter 16 E" NANN $end
+$var parameter 2 F" SUB $end
+$var parameter 16 G" ZERO $end
+$var reg 14 H" abs_a [13:0] $end
+$var reg 14 I" abs_b_op [13:0] $end
+$var reg 16 J" result [15:0] $end
+$var reg 1 K" sign_a $end
+$var reg 1 L" sign_b $end
+$var reg 1 M" sign_r $end
+$var reg 1 N" valid $end
+$upscope $end
+$scope module u_pdiv $end
+$var wire 16 O" a [15:0] $end
+$var wire 16 P" b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 Q" sign_r $end
+$var wire 1 R" sign_b $end
+$var wire 1 S" sign_a $end
+$var wire 15 T" mag_r [14:0] $end
+$var wire 15 U" mag_b [14:0] $end
+$var wire 30 V" mag_a_ext [29:0] $end
+$var wire 15 W" mag_a [14:0] $end
+$var parameter 32 X" ES $end
+$var parameter 32 Y" N $end
+$var parameter 16 Z" NANN $end
+$var parameter 16 [" ZERO $end
+$var reg 15 \" neg_mag_r [14:0] $end
+$var reg 16 ]" result [15:0] $end
+$var reg 1 ^" valid $end
+$upscope $end
+$scope module u_pmul $end
+$var wire 16 _" a [15:0] $end
+$var wire 16 `" b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 a" sign_r $end
+$var wire 1 b" sign_b $end
+$var wire 1 c" sign_a $end
+$var wire 15 d" mag_r [14:0] $end
+$var wire 30 e" mag_product [29:0] $end
+$var wire 15 f" mag_b [14:0] $end
+$var wire 15 g" mag_a [14:0] $end
+$var parameter 32 h" ES $end
+$var parameter 32 i" N $end
+$var parameter 16 j" NANN $end
+$var parameter 16 k" ZERO $end
+$var reg 15 l" neg_mag_r [14:0] $end
+$var reg 16 m" result [15:0] $end
+$var reg 1 n" valid $end
+$upscope $end
+$upscope $end
+$scope begin lane[3] $end
+$var parameter 3 o" i $end
+$scope module u_palu $end
+$var wire 16 p" a [15:0] $end
+$var wire 16 q" b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 2 r" op [1:0] $end
+$var wire 1 & rst $end
+$var parameter 2 s" ADD $end
+$var parameter 2 t" CMP $end
+$var parameter 32 u" ES $end
+$var parameter 32 v" N $end
+$var parameter 16 w" NANN $end
+$var parameter 2 x" SUB $end
+$var parameter 16 y" ZERO $end
+$var reg 14 z" abs_a [13:0] $end
+$var reg 14 {" abs_b_op [13:0] $end
+$var reg 16 |" result [15:0] $end
+$var reg 1 }" sign_a $end
+$var reg 1 ~" sign_b $end
+$var reg 1 !# sign_r $end
+$var reg 1 "# valid $end
+$upscope $end
+$scope module u_pdiv $end
+$var wire 16 ## a [15:0] $end
+$var wire 16 $# b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 %# sign_r $end
+$var wire 1 &# sign_b $end
+$var wire 1 '# sign_a $end
+$var wire 15 (# mag_r [14:0] $end
+$var wire 15 )# mag_b [14:0] $end
+$var wire 30 *# mag_a_ext [29:0] $end
+$var wire 15 +# mag_a [14:0] $end
+$var parameter 32 ,# ES $end
+$var parameter 32 -# N $end
+$var parameter 16 .# NANN $end
+$var parameter 16 /# ZERO $end
+$var reg 15 0# neg_mag_r [14:0] $end
+$var reg 16 1# result [15:0] $end
+$var reg 1 2# valid $end
+$upscope $end
+$scope module u_pmul $end
+$var wire 16 3# a [15:0] $end
+$var wire 16 4# b [15:0] $end
+$var wire 1 $ clk $end
+$var wire 1 & rst $end
+$var wire 1 5# sign_r $end
+$var wire 1 6# sign_b $end
+$var wire 1 7# sign_a $end
+$var wire 15 8# mag_r [14:0] $end
+$var wire 30 9# mag_product [29:0] $end
+$var wire 15 :# mag_b [14:0] $end
+$var wire 15 ;# mag_a [14:0] $end
+$var parameter 32 <# ES $end
+$var parameter 32 =# N $end
+$var parameter 16 ># NANN $end
+$var parameter 16 ?# ZERO $end
+$var reg 15 @# neg_mag_r [14:0] $end
+$var reg 16 A# result [15:0] $end
+$var reg 1 B# valid $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 ?#
+b1000000000000000 >#
+b10000 =#
+b10 <#
+b0 /#
+b1000000000000000 .#
+b10000 -#
+b10 ,#
+b0 y"
+b1 x"
+b1000000000000000 w"
+b10000 v"
+b10 u"
+b10 t"
+b0 s"
+b11 o"
+b0 k"
+b1000000000000000 j"
+b10000 i"
+b10 h"
+b0 ["
+b1000000000000000 Z"
+b10000 Y"
+b10 X"
+b0 G"
+b1 F"
+b1000000000000000 E"
+b10000 D"
+b10 C"
+b10 B"
+b0 A"
+b10 ="
+b0 9"
+b1000000000000000 8"
+b10000 7"
+b10 6"
+b0 )"
+b1000000000000000 ("
+b10000 '"
+b10 &"
+b0 s
+b1 r
+b1000000000000000 q
+b10000 p
+b10 o
+b10 n
+b0 m
+b1 i
+b0 e
+b1000000000000000 d
+b10000 c
+b10 b
+b0 U
+b1000000000000000 T
+b10000 S
+b10 R
+b0 A
+b1 @
+b1000000000000000 ?
+b10000 >
+b10 =
+b10 <
+b0 ;
+b0 7
+b1 3
+b100 2
+b10 1
+b11 0
+b0 /
+b10000 .
+b100 -
+b10 ,
+$end
+#0
+$dumpvars
+0B#
+b0 A#
+bx @#
+bx ;#
+bx :#
+bx 9#
+bx 8#
+x7#
+x6#
+x5#
+bx 4#
+bx 3#
+02#
+b0 1#
+bx 0#
+bx +#
+bx000000000000000 *#
+bx )#
+bx (#
+x'#
+x&#
+x%#
+bx $#
+bx ##
+0"#
+x!#
+x~"
+x}"
+b0 |"
+bx {"
+bx z"
+b0x r"
+bx q"
+bx p"
+0n"
+b0 m"
+bx l"
+bx g"
+bx f"
+bx e"
+bx d"
+xc"
+xb"
+xa"
+bx `"
+bx _"
+0^"
+b0 ]"
+bx \"
+bx W"
+bx000000000000000 V"
+bx U"
+bx T"
+xS"
+xR"
+xQ"
+bx P"
+bx O"
+0N"
+xM"
+xL"
+xK"
+b0 J"
+bx I"
+bx H"
+b0x @"
+bx ?"
+bx >"
+0<"
+b0 ;"
+bx :"
+bx 5"
+bx 4"
+bx 3"
+bx 2"
+x1"
+x0"
+x/"
+bx ."
+bx -"
+0,"
+b0 +"
+bx *"
+bx %"
+bx000000000000000 $"
+bx #"
+bx ""
+x!"
+x~
+x}
+bx |
+bx {
+0z
+xy
+xx
+xw
+b0 v
+bx u
+bx t
+b0x l
+bx k
+bx j
+0h
+b0 g
+bx f
+bx a
+bx `
+bx _
+bx ^
+x]
+x\
+x[
+bx Z
+bx Y
+0X
+b0 W
+bx V
+bx Q
+bx000000000000000 P
+bx O
+bx N
+xM
+xL
+xK
+bx J
+bx I
+0H
+xG
+xF
+xE
+b0 D
+bx C
+bx B
+b0x :
+bx 9
+bx 8
+bx 6
+b0 5
+b0 4
+bx +
+bx *
+bx )
+bx (
+bx '
+1&
+bx %
+0$
+0#
+b0 "
+b0 !
+$end
+#5000
+1$
+#10000
+b111111111111111 N
+b0 ^
+b111111111111111 ""
+b0 2"
+b111111111111111 T"
+b0 d"
+b111111111111111 (#
+b0 8#
+b0 O
+b0 _
+b0 `
+b0 #"
+b0 3"
+b0 4"
+b0 U"
+b0 e"
+b0 f"
+b0 )#
+b0 9#
+b0 :#
+0K
+b100000000000000000000000000000 P
+b100000000000000 Q
+0[
+b100000000000000 a
+0}
+b100000000000000000000000000000 $"
+b100000000000000 %"
+0/"
+b100000000000000 5"
+0Q"
+b100000000000000000000000000000 V"
+b100000000000000 W"
+0a"
+b100000000000000 g"
+0%#
+b100000000000000000000000000000 *#
+b100000000000000 +#
+05#
+b100000000000000 ;#
+0L
+0\
+0~
+00"
+0R"
+0b"
+0&#
+06#
+0M
+0]
+0!"
+01"
+0S"
+0c"
+0'#
+07#
+b0 9
+b0 J
+b0 Z
+b0 k
+b0 |
+b0 ."
+b0 ?"
+b0 P"
+b0 `"
+b0 q"
+b0 $#
+b0 4#
+b100000000000000 8
+b100000000000000 I
+b100000000000000 Y
+b100000000000000 j
+b100000000000000 {
+b100000000000000 -"
+b100000000000000 >"
+b100000000000000 O"
+b100000000000000 _"
+b100000000000000 p"
+b100000000000000 ##
+b100000000000000 3#
+b0 :
+b0 l
+b0 @"
+b0 r"
+0$
+b0 (
+b0 +
+b100000000000000010000000000000001000000000000000100000000000000 '
+b100000000000000010000000000000001000000000000000100000000000000 *
+b0 %
+b0 )
+0&
+#15000
+b100000000000000 D
+1H
+1h
+b1000000000000000 W
+1X
+b100000000000000 v
+1z
+1<"
+b1000000000000000 +"
+1,"
+b100000000000000 J"
+1N"
+1n"
+b1000000000000000 ]"
+1^"
+b100000000000000 |"
+1"#
+1B#
+b1000000000000000 1#
+12#
+1#
+b0 C
+b0 B
+0F
+0E
+b0 f
+b1 V
+b0 u
+b0 t
+0x
+0w
+b0 :"
+b1 *"
+b0 I"
+b0 H"
+0L"
+0K"
+b0 l"
+b1 \"
+b0 {"
+b0 z"
+0~"
+0}"
+b0 @#
+b1 0#
+b100 6
+1$
+#20000
+0$
+#25000
+b100000000000000010000000000000001000000000000000100000000000000 !
+b100000000000000010000000000000001000000000000000100000000000000 5
+b100 6
+1$
+#30000
+b1 N
+b10000000000000 ^
+b1 ""
+b10000000000000 2"
+b1 T"
+b10000000000000 d"
+b1 (#
+b10000000000000 8#
+b100000000000000 O
+b10000000000000000000000000000 _
+b100000000000000 `
+b100000000000000 #"
+b10000000000000000000000000000 3"
+b100000000000000 4"
+b100000000000000 U"
+b10000000000000000000000000000 e"
+b100000000000000 f"
+b100000000000000 )#
+b10000000000000000000000000000 9#
+b100000000000000 :#
+b100000000000000 9
+b100000000000000 J
+b100000000000000 Z
+b100000000000000 k
+b100000000000000 |
+b100000000000000 ."
+b100000000000000 ?"
+b100000000000000 P"
+b100000000000000 `"
+b100000000000000 q"
+b100000000000000 $#
+b100000000000000 4#
+b1 :
+b1 l
+b1 @"
+b1 r"
+0$
+b100000000000000010000000000000001000000000000000100000000000000 (
+b100000000000000010000000000000001000000000000000100000000000000 +
+b1 %
+b1 )
+#35000
+b0 D
+b10000000000000 g
+b1 W
+b0 v
+b10000000000000 ;"
+b1 +"
+b0 J"
+b10000000000000 m"
+b1 ]"
+b0 |"
+b10000000000000 A#
+b1 1#
+0G
+b110000000000000 f
+b111111111111111 V
+0y
+b110000000000000 :"
+b111111111111111 *"
+0M"
+b110000000000000 l"
+b111111111111111 \"
+0!#
+b110000000000000 @#
+b111111111111111 0#
+b100 6
+1$
+#40000
+0$
+#45000
+b0 !
+b0 5
+b100 6
+1$
+#50000
+b111111111111111 N
+b111111111111111 ""
+b111111111111111 T"
+b111111111111111 (#
+b0 8#
+b0 ^
+b0 2"
+b0 d"
+b0 O
+b0 `
+b0 #"
+b0 4"
+b0 U"
+b0 f"
+b0 )#
+b0 9#
+b0 :#
+b101100000000000000000000000000 P
+b101100000000000 Q
+b0 _
+b101100000000000 a
+b101000000000000000000000000000 $"
+b101000000000000 %"
+b0 3"
+b101000000000000 5"
+b100100000000000000000000000000 V"
+b100100000000000 W"
+b0 e"
+b100100000000000 g"
+b0 9
+b0 J
+b0 Z
+b0 k
+b0 |
+b0 ."
+b0 ?"
+b0 P"
+b0 `"
+b0 q"
+b0 $#
+b0 4#
+b101100000000000 8
+b101100000000000 I
+b101100000000000 Y
+b101000000000000 j
+b101000000000000 {
+b101000000000000 -"
+b100100000000000 >"
+b100100000000000 O"
+b100100000000000 _"
+b0 :
+b0 l
+b0 @"
+b0 r"
+0$
+b0 (
+b0 +
+b100000000000000010010000000000001010000000000000101100000000000 '
+b100000000000000010010000000000001010000000000000101100000000000 *
+b10 %
+b10 )
+#55000
+b101100000000000 D
+b0 g
+b1000000000000000 W
+b101000000000000 v
+b0 ;"
+b1000000000000000 +"
+b100100000000000 J"
+b0 m"
+b1000000000000000 ]"
+b100000000000000 |"
+b0 A#
+b1000000000000000 1#
+b10000000000000001000000000000000100000000000000010000000000000 !
+b10000000000000001000000000000000100000000000000010000000000000 5
+b1100000000000 B
+b0 f
+b1 V
+b1000000000000 t
+b0 :"
+b1 *"
+b100000000000 H"
+b0 l"
+b1 \"
+b0 @#
+b1 0#
+b100 6
+1$
+#60000
+0$
+#65000
+b0 !
+b0 5
+b100 6
+1$
+#70000
+b100000000000000000000000000000 P
+b100000000000000 Q
+b100000000000000 a
+b100000000000000000000000000000 $"
+b100000000000000 %"
+b100000000000000 5"
+b100000000000000000000000000000 V"
+b100000000000000 W"
+b100000000000000 g"
+b100000000000000 8
+b100000000000000 I
+b100000000000000 Y
+b100000000000000 j
+b100000000000000 {
+b100000000000000 -"
+b100000000000000 >"
+b100000000000000 O"
+b100000000000000 _"
+0$
+b100000000000000010000000000000001000000000000000100000000000000 '
+b100000000000000010000000000000001000000000000000100000000000000 *
+b11 %
+b11 )
+#75000
+b100000000000000 D
+b100000000000000 v
+b100000000000000 J"
+b1000000000000000100000000000000010000000000000001000000000000000 !
+b1000000000000000100000000000000010000000000000001000000000000000 5
+b0 B
+b0 t
+b0 H"
+b100 6
+1$
+#80000
+0$
+#85000
+b100 6
+1$
+#90000
+0$
+#95000
+b100 6
+1$
+#100000
+0$

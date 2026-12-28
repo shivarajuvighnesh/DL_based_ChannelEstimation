@@ -1,0 +1,408 @@
+$date
+	Sun Aug 16 14:43:09 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module spau_tb $end
+$var wire 1 ! valid $end
+$var wire 16 " result [15:0] $end
+$var reg 16 # a [15:0] $end
+$var reg 16 $ b [15:0] $end
+$var reg 1 % clk $end
+$var reg 3 & op [2:0] $end
+$var reg 1 ' rst $end
+$scope module uut $end
+$var wire 16 ( a [15:0] $end
+$var wire 16 ) b [15:0] $end
+$var wire 1 % clk $end
+$var wire 3 * op [2:0] $end
+$var wire 1 ' rst $end
+$var wire 1 + pmul_valid $end
+$var wire 16 , pmul_result [15:0] $end
+$var wire 1 - pdiv_valid $end
+$var wire 16 . pdiv_result [15:0] $end
+$var wire 1 / palu_valid $end
+$var wire 16 0 palu_result [15:0] $end
+$var wire 2 1 palu_op [1:0] $end
+$var parameter 32 2 ES $end
+$var parameter 32 3 N $end
+$var parameter 3 4 PADD $end
+$var parameter 3 5 PDIV $end
+$var parameter 3 6 PMUL $end
+$var parameter 3 7 PSLT $end
+$var parameter 3 8 PSUB $end
+$var reg 16 9 result [15:0] $end
+$var reg 1 ! valid $end
+$scope module u_palu $end
+$var wire 16 : a [15:0] $end
+$var wire 16 ; b [15:0] $end
+$var wire 1 % clk $end
+$var wire 2 < op [1:0] $end
+$var wire 1 ' rst $end
+$var parameter 2 = ADD $end
+$var parameter 2 > CMP $end
+$var parameter 32 ? ES $end
+$var parameter 32 @ N $end
+$var parameter 16 A NANN $end
+$var parameter 2 B SUB $end
+$var parameter 16 C ZERO $end
+$var reg 14 D abs_a [13:0] $end
+$var reg 14 E abs_b_op [13:0] $end
+$var reg 16 F result [15:0] $end
+$var reg 1 G sign_a $end
+$var reg 1 H sign_b $end
+$var reg 1 I sign_r $end
+$var reg 1 / valid $end
+$upscope $end
+$scope module u_pdiv $end
+$var wire 16 J a [15:0] $end
+$var wire 16 K b [15:0] $end
+$var wire 1 % clk $end
+$var wire 1 ' rst $end
+$var wire 1 L sign_r $end
+$var wire 1 M sign_b $end
+$var wire 1 N sign_a $end
+$var wire 15 O mag_r [14:0] $end
+$var wire 15 P mag_b [14:0] $end
+$var wire 30 Q mag_a_ext [29:0] $end
+$var wire 15 R mag_a [14:0] $end
+$var parameter 32 S ES $end
+$var parameter 32 T N $end
+$var parameter 16 U NANN $end
+$var parameter 16 V ZERO $end
+$var reg 15 W neg_mag_r [14:0] $end
+$var reg 16 X result [15:0] $end
+$var reg 1 - valid $end
+$upscope $end
+$scope module u_pmul $end
+$var wire 16 Y a [15:0] $end
+$var wire 16 Z b [15:0] $end
+$var wire 1 % clk $end
+$var wire 1 ' rst $end
+$var wire 1 [ sign_r $end
+$var wire 1 \ sign_b $end
+$var wire 1 ] sign_a $end
+$var wire 15 ^ mag_r [14:0] $end
+$var wire 30 _ mag_product [29:0] $end
+$var wire 15 ` mag_b [14:0] $end
+$var wire 15 a mag_a [14:0] $end
+$var parameter 32 b ES $end
+$var parameter 32 c N $end
+$var parameter 16 d NANN $end
+$var parameter 16 e ZERO $end
+$var reg 15 f neg_mag_r [14:0] $end
+$var reg 16 g result [15:0] $end
+$var reg 1 + valid $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 e
+b1000000000000000 d
+b10000 c
+b10 b
+b0 V
+b1000000000000000 U
+b10000 T
+b10 S
+b0 C
+b1 B
+b1000000000000000 A
+b10000 @
+b10 ?
+b10 >
+b0 =
+b1 8
+b10 7
+b11 6
+b100 5
+b0 4
+b10000 3
+b10 2
+$end
+#0
+$dumpvars
+b0 g
+bx f
+bx a
+bx `
+bx _
+bx ^
+x]
+x\
+x[
+bx Z
+bx Y
+b0 X
+bx W
+bx R
+bx000000000000000 Q
+bx P
+bx O
+xN
+xM
+xL
+bx K
+bx J
+xI
+xH
+xG
+b0 F
+bx E
+bx D
+bx <
+bx ;
+bx :
+b0 9
+bx 1
+b0 0
+0/
+b0 .
+0-
+b0 ,
+0+
+bx *
+bx )
+bx (
+1'
+bx &
+0%
+bx $
+bx #
+b0 "
+0!
+$end
+#5000
+1%
+#10000
+b111111111111111 O
+b0 ^
+b0 P
+b0 _
+b0 `
+0L
+b100000000000000000000000000000 Q
+b100000000000000 R
+0[
+b100000000000000 a
+0M
+0\
+0N
+0]
+b0 1
+b0 <
+0%
+b0 $
+b0 )
+b0 ;
+b0 K
+b0 Z
+b100000000000000 #
+b100000000000000 (
+b100000000000000 :
+b100000000000000 J
+b100000000000000 Y
+b0 &
+b0 *
+0'
+#15000
+b100000000000000 0
+b100000000000000 F
+1/
+1+
+b1000000000000000 .
+b1000000000000000 X
+1-
+b0 E
+b0 D
+0H
+0G
+b0 f
+b1 W
+1%
+#20000
+0%
+#25000
+1!
+b100000000000000 "
+b100000000000000 9
+1%
+#30000
+b1 O
+b10000000000000 ^
+b100000000000000 P
+b10000000000000000000000000000 _
+b100000000000000 `
+b1 1
+b1 <
+0%
+b100000000000000 $
+b100000000000000 )
+b100000000000000 ;
+b100000000000000 K
+b100000000000000 Z
+b1 &
+b1 *
+#35000
+b0 0
+b0 F
+b10000000000000 ,
+b10000000000000 g
+b1 .
+b1 X
+0I
+b110000000000000 f
+b111111111111111 W
+1%
+#40000
+0%
+#45000
+b0 "
+b0 9
+1%
+#50000
+b10010000000000 ^
+b100100000000000000000000000000 Q
+b100100000000000 R
+b10010000000000000000000000000 _
+b100100000000000 a
+b10 1
+b10 <
+0%
+b100100000000000 #
+b100100000000000 (
+b100100000000000 :
+b100100000000000 J
+b100100000000000 Y
+b10 &
+b10 *
+#55000
+b1 0
+b1 F
+b10010000000000 ,
+b10010000000000 g
+b101110000000000 f
+1%
+#60000
+0%
+#65000
+b1 "
+b1 9
+1%
+#70000
+b111111111111111 O
+b0 ^
+b0 1
+b0 <
+b0 P
+b0 `
+b100000000000000000000000000000 Q
+b100000000000000 R
+b0 _
+b100000000000000 a
+0%
+b0 $
+b0 )
+b0 ;
+b0 K
+b0 Z
+b100000000000000 #
+b100000000000000 (
+b100000000000000 :
+b100000000000000 J
+b100000000000000 Y
+b11 &
+b11 *
+#75000
+b100000000000000 0
+b100000000000000 F
+b0 ,
+b0 g
+b1000000000000000 .
+b1000000000000000 X
+b10010000000000 "
+b10010000000000 9
+b0 f
+b1 W
+1%
+#80000
+0%
+#85000
+b0 "
+b0 9
+1%
+#90000
+b0 O
+b100000000000000 P
+b100000000000000 `
+b0 Q
+b0 R
+b0 a
+0%
+b100000000000000 $
+b100000000000000 )
+b100000000000000 ;
+b100000000000000 K
+b100000000000000 Z
+b0 #
+b0 (
+b0 :
+b0 J
+b0 Y
+b100 &
+b100 *
+#95000
+b0 .
+b0 X
+b1000000000000000 "
+b1000000000000000 9
+b0 W
+1%
+#100000
+0%
+#105000
+b0 "
+b0 9
+1%
+#110000
+b111111111111111 O
+b0 P
+b0 `
+b100000000000000000000000000000 Q
+b100000000000000 R
+b0 _
+b100000000000000 a
+0%
+b0 $
+b0 )
+b0 ;
+b0 K
+b0 Z
+b100000000000000 #
+b100000000000000 (
+b100000000000000 :
+b100000000000000 J
+b100000000000000 Y
+#115000
+b1000000000000000 .
+b1000000000000000 X
+b1 W
+1%
+#120000
+0%
+#125000
+b1000000000000000 "
+b1000000000000000 9
+1%
+#130000
+0%
+#135000
+1%
+#140000
+0%
